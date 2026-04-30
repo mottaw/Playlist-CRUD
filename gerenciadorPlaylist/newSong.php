@@ -1,34 +1,36 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<?php 
+<?php
 require_once 'init.php';
 
-// variaveis com valor vazio
-if ($_POST){
-    $novaFaixa = [
-        'titulo' => $_POST['titulo'],
+if ($_POST) {
+    $data = [
         'artista' => $_POST['artista'],
+        'titulo' => $_POST['titulo'],
         'genero' => $_POST['genero']
     ];
 
-    create($pdo, 'faixas', $novaFaixa);
+    create($pdo, 'faixas', $data);
     header("Location: index.php");
+    exit;
 }
- ?>
+?>
+
+<head>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
 <body>
+    <div class="container">
 
-    <form method="POST">
-        Nome: <input type="text" name="titulo">
-        Titulo: <input type="text" name="artista">
-        Genero: <input type="text" name="genero">
+<h1>Nova Música</h1>
 
-        <button method="submit">Salvar</button>
-    </form>
-    
+<form method="POST">
+    Artista: <input type="text" name="artista" required><br>
+    Título: <input type="text" name="titulo" required><br>
+    Gênero: <input type="text" name="genero" required><br>
+    Álbum: <input type="text" name="album"><br>
+
+    <button type="submit">Salvar</button>
+</form>
+   
+    </div>
 </body>
-</html>

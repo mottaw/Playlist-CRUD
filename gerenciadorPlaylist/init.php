@@ -5,7 +5,7 @@ $host = "localhost";
 $port = 3306;
 $dbname = "diana";
 $username = "root";
-$password = "abc";
+$password = "senai123";
 
 try {
     $pdo = new PDO("mysql:host=$host;port=$port;dbname=$dbname", $username, $password);
